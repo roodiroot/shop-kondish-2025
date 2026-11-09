@@ -12,12 +12,7 @@ import { useCartStore } from "@/hooks/cart-store";
 import { useFavoritesStore } from "@/hooks/favorites-stor";
 import { updateProductPopularity } from "@/data/product-api";
 import { ShoppingCartIcon } from "@heroicons/react/24/outline";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ProductMetrik, useEcommerce } from "@/hooks/use-ecommerce";
 
 interface ProductCardHeroProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -40,8 +35,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
 }) => {
   const { cart, addToCart } = useCartStore();
   const { addToCart: addToCartMetrik } = useEcommerce();
-  const { favorites, addToFavorites, removeFromFavorites } =
-    useFavoritesStore();
+  const { favorites, addToFavorites, removeFromFavorites } = useFavoritesStore();
 
   const addToCartHandle = async (addProduct: ProductMetrik) => {
     addToCart(product.documentId);
@@ -61,8 +55,8 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
   };
 
   return (
-    <div className="relative h-full flex flex-col overflow-hidden bg-white group">
-      <div className="relative w-full aspect-[2/1.8] p-1 rounded-lg overflow-hidden group-hover:shadow-sm transition-all">
+    <div className="relative h-full flex flex-col overflow-hidden bg-white group rounded-lg">
+      <div className="relative w-full aspect-[2/1.5] p-1 rounded-lg overflow-hidden group-hover:shadow-sm transition-all">
         <div className="relative w-full h-full">
           {imagePrevievUrl && (
             <Image
@@ -77,7 +71,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
         </div>
         <div className="absolute inset-0 bg-gray-400/5"></div>
       </div>
-      <div className="absolute hidden  z-10 bottom-0 right-0 group-hover:flex transition-all justify-end items-end pr-3">
+      <div className="absolute hidden z-10 bottom-0 right-0 group-hover:flex transition-all justify-end items-end pr-3">
         <button
           onClick={
             !!favorites.find((i) => i === product.documentId)
@@ -89,9 +83,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
           <HeartIcon
             className={cn(
               "min-w-6 min-h-6 text-gray-200 mt-auto",
-              !favorites.find((i) => i === product.documentId)
-                ? ""
-                : "fill-gray-100"
+              !favorites.find((i) => i === product.documentId) ? "" : "fill-gray-100",
             )}
           />
         </button>
@@ -103,21 +95,19 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
         </div>
       ) : null}
       <div className="pt-3 flex-1 flex h-full flex-col space-y-2 justify-between">
-        <div className="">
+        <div>
           <h3 className="text-sm font-bold text-gray-900 line-clamp-2 text-balance">
             {brand + " " + name}
           </h3>
         </div>
-        <div className="">
+        <div>
           {product?.series && (
             <div className="text-xs flex gap-2">
               <p className="text-gray-700">Серия:</p>
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <p className="font-semibold line-clamp-1">
-                      {product?.series}
-                    </p>
+                    <p className="font-semibold line-clamp-1">{product?.series}</p>
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>{product?.series}</p>
@@ -141,8 +131,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
           {product.sale && (
             <div className="line-through text-gray-500 text-sm mt-2">
               {new Intl.NumberFormat("ru-RU").format(
-                Number(product.price) +
-                  Number(product.price) * (Number(product.sale) / 100)
+                Number(product.price) + Number(product.price) * (Number(product.sale) / 100),
               )}{" "}
               р.
             </div>
@@ -157,9 +146,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
                   return addToCartHandle({
                     id: product.documentId,
                     name: brand + " " + product.name,
-                    price: isNaN(Number(product.price))
-                      ? 0
-                      : Number(product.price),
+                    price: isNaN(Number(product.price)) ? 0 : Number(product.price),
                     quantity: 1,
                     list: titleBlock || "Блок не указан",
                     position: positionProduct || 0,
@@ -171,18 +158,12 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
                 className="relative z-10 font-bold flex"
               >
                 <span className="pr-2 border-r border-white/40">
-                  {new Intl.NumberFormat("ru-RU").format(Number(product.price))}{" "}
-                  р.
+                  {new Intl.NumberFormat("ru-RU").format(Number(product.price))} р.
                 </span>
                 <ShoppingCartIcon className="w-4 h-4" />
               </Button>
             ) : (
-              <Button
-                size="sm"
-                variant="secondary"
-                className="font-semibold"
-                asChild
-              >
+              <Button size="sm" variant="secondary" className="font-semibold" asChild>
                 <Link href="/cart">В корзине</Link>
               </Button>
             )}

@@ -10,6 +10,7 @@ import { getHeroPage } from "@/data/pages/hero-page-api";
 import QASection from "@/components/pages/hero-page-components/qa-section/qa-section";
 import BlogSection from "@/components/pages/hero-page-components/blog-section/blog-section";
 import HeroSection from "@/components/pages/hero-page-components/hero-section/hero-section";
+import IntroSection from "@/components/pages/hero-page-components/intro-section/intro-section";
 import ReviewsSection from "@/components/pages/hero-page-components/reviews-section/reviews-section";
 import SaleProductsSection from "@/components/pages/hero-page-components/sale-products-section/sale-products-section";
 import AboutSection from "@/components/pages/hero-page-components/about-section/about-section";
@@ -67,6 +68,7 @@ export default async function Home() {
 
   return (
     <>
+      <IntroSection />
       <HeroSection heroScreens={heroScreens} />
       <SaleProductsSection title="Сегодня со скидкой" products={productsSale?.data} />
       <SaleProductsSection title="Хиты продаж" products={productsHit?.data} className="mt-4" />
