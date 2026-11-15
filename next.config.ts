@@ -6,14 +6,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "strapi.kondish.su",
+        hostname: "server.kondish.su",
         port: "",
         pathname: "/uploads/**",
         search: "",
       },
       {
         protocol: "https",
-        hostname: "strapi.kondish.suundefined",
+        hostname: "server.kondish.su/undefined",
         port: "",
         pathname: "/**",
         search: "",
