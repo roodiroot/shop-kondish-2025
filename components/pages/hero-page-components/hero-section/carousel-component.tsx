@@ -12,6 +12,7 @@ import {
 import { HeroScreens } from "@/data/hero-screen-api";
 import ProgressIndicator from "./progress-indikator";
 import { useEffect, useRef, useState } from "react";
+import useFeedBack from "@/hooks/use-feedback";
 
 const AUTO_DELAY = 5000;
 
@@ -23,6 +24,7 @@ const CarouselComponent: React.FC<CarouselComponentProps> = ({ heroScreens }) =>
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
+  const { open } = useFeedBack();
   const autoplay = useRef(
     Autoplay({
       delay: AUTO_DELAY,
@@ -52,7 +54,7 @@ const CarouselComponent: React.FC<CarouselComponentProps> = ({ heroScreens }) =>
     <Carousel setApi={setApi} opts={{ loop: true }} plugins={[autoplay.current]} className="w-full">
       <CarouselContent>
         {heroScreens?.map((screen) => (
-          <CarouselItem key={screen.documentId}>
+          <CarouselItem key={screen.documentId} onClick={open} className="cursor-pointer">
             <div className="p-1">
               <div className="relative shadow-md overflow-hidden w-full aspect-[11/5] bg-gray-100 rounded-lg">
                 <Image
@@ -67,21 +69,23 @@ const CarouselComponent: React.FC<CarouselComponentProps> = ({ heroScreens }) =>
           </CarouselItem>
         ))}
       </CarouselContent>
-      <div className="py-2 sm:py-3">
-        <div className="flex gap-1 justify-center">
-          {new Array(count).fill("").map((_, index) => {
-            const isActive = current === index + 1;
-            return (
-              <ProgressIndicator
-                key={index}
-                active={isActive}
-                duration={AUTO_DELAY}
-                onClick={() => scrollToSlide(index)}
-              />
-            );
-          })}
+      {count > 1 && (
+        <div className="py-2 sm:py-3">
+          <div className="flex gap-1 justify-center">
+            {new Array(count).fill("").map((_, index) => {
+              const isActive = current === index + 1;
+              return (
+                <ProgressIndicator
+                  key={index}
+                  active={isActive}
+                  duration={AUTO_DELAY}
+                  onClick={() => scrollToSlide(index)}
+                />
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </Carousel>
   );
 };
