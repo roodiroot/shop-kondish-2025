@@ -68,7 +68,7 @@ export default async function Home() {
 
   return (
     <>
-      <IntroSection />
+      {/* <IntroSection /> */}
       <HeroSection heroScreens={heroScreens} />
       <SaleProductsSection title="Сегодня со скидкой" products={productsSale?.data} />
       <SaleProductsSection title="Хиты продаж" products={productsHit?.data} className="mt-4" />

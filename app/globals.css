@@ -100,3 +100,18 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes contact-pulse {
+  0%, 60% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}

@@ -56,7 +56,7 @@ const ProductCardHero: React.FC<ProductCardHeroProps> = ({
 
   return (
     <div className="relative h-full flex flex-col overflow-hidden bg-white group rounded-lg">
-      <div className="relative w-full aspect-[2/1.5] p-1 rounded-lg overflow-hidden group-hover:shadow-sm transition-all">
+      <div className="relative w-full aspect-[2/1.5] p-1 rounded-lg overflow-hidden group-hover:shadow-sm transition-all border">
         <div className="relative w-full h-full">
           {imagePrevievUrl && (
             <Image
