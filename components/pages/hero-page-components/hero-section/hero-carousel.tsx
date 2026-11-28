@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { HeroScreens } from "@/data/hero-screen-api";
 import CarouselComponent from "./carousel-component";
 import StaticComponent from "./static-component";
