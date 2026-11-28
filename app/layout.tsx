@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import Footer from "@/components/general/footer/footer";
 import Navbar from "@/components/general/navbar/navbar";
@@ -14,6 +14,10 @@ import { MetrikaTracker } from "../components/metrika-tracker/metrika-tracker";
 
 import "./globals.css";
 import "@smastrom/react-rating/style.css";
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shop.kondish.su"),

@@ -45,7 +45,7 @@ export default async function Navbar() {
 
   return (
     <>
-      <div className="bg-white sticky top-0 z-20">
+      <div className="bg-white sticky top-0 z-20 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         {/* Mobile menu */}
 
         <header className=" bg-white border-b border-gray-200 shadow-sm">
