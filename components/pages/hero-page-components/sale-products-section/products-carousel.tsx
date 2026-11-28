@@ -1,10 +1,6 @@
 import { Product } from "@/types/catalog";
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import ProductCardHero from "./product-card-hero";
 import CarouselButtons from "./carousel-buttons";
 
@@ -13,10 +9,7 @@ interface ProductsSaleCarouselProps {
   products?: Product[];
 }
 
-const ProductsSaleCarousel: React.FC<ProductsSaleCarouselProps> = ({
-  titleBlock,
-  products,
-}) => {
+const ProductsSaleCarousel: React.FC<ProductsSaleCarouselProps> = ({ titleBlock, products }) => {
   return (
     <Carousel
       opts={{
@@ -29,9 +22,7 @@ const ProductsSaleCarousel: React.FC<ProductsSaleCarouselProps> = ({
         <CarouselContent>
           {products
             ? products.map((product, index) => {
-                const path = product?.images?.length
-                  ? product?.images[0]?.url
-                  : undefined;
+                const path = product?.images?.length ? product?.images[0]?.url : undefined;
                 return (
                   <CarouselItem
                     key={product.slug + index}
@@ -46,6 +37,7 @@ const ProductsSaleCarousel: React.FC<ProductsSaleCarouselProps> = ({
                         slug={product?.slug}
                         imagePrevievUrl={path ? path : null}
                         product={product}
+                        reviews={product.reviews}
                       />
                     </div>
                   </CarouselItem>

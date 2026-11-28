@@ -15,6 +15,7 @@ import ReviewsSection from "@/components/pages/hero-page-components/reviews-sect
 import SaleProductsSection from "@/components/pages/hero-page-components/sale-products-section/sale-products-section";
 import AboutSection from "@/components/pages/hero-page-components/about-section/about-section";
 import FeedbackButtonSection from "@/components/pages/hero-page-components/feedback-button-section/feedback-button-section";
+import CustomerSupportSection from "@/components/pages/hero-page-components/customer-support-section/customer-support-section";
 
 export const metadata: Metadata = {
   title: "Kondish — работаем честно",
@@ -71,6 +72,7 @@ export default async function Home() {
       {/* <IntroSection /> */}
       <HeroSection heroScreens={heroScreens} />
       <SaleProductsSection title="Сегодня со скидкой" products={productsSale?.data} />
+      <CustomerSupportSection />
       <SaleProductsSection title="Хиты продаж" products={productsHit?.data} className="mt-4" />
       <AboutSection content={content?.aboutContent} />
       <ReviewsSection reviews={reviews} />

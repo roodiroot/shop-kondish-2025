@@ -30,10 +30,7 @@ interface FeedbackFormProps extends React.HTMLAttributes<HTMLFormElement> {
   onCloseSheet?: () => void;
 }
 
-const FeedbackForm: React.FC<FeedbackFormProps> = ({
-  onCloseSheet,
-  className,
-}) => {
+const FeedbackForm: React.FC<FeedbackFormProps> = ({ onCloseSheet, className }) => {
   const [isDisabled, setIsDisabled] = useState(false);
   const { reachGoal } = useEcommerce();
 
@@ -75,10 +72,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className={cn("mt-6 space-y-3", className)}
-      >
+      <form onSubmit={form.handleSubmit(onSubmit)} className={cn("mt-6 space-y-3", className)}>
         <FormField
           control={form.control}
           name="username"
@@ -122,7 +116,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
               </FormLabel>
               <FormControl>
                 <InputPhoneMask
-                  className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                  className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                   setValue={field.onChange}
                   value={field.value}
                 />
@@ -144,11 +138,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({
             </FormItem>
           )}
         />
-        <Button
-          disabled={isDisabled}
-          type="submit"
-          className="w-full font-bold"
-        >
+        <Button disabled={isDisabled} type="submit" className="w-full font-bold">
           Отправить
         </Button>
         <div className="text-xs">

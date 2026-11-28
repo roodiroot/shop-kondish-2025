@@ -1,9 +1,6 @@
 import { Suspense } from "react";
 
-import {
-  groupByProductCatalog,
-  GroupedCatalog,
-} from "@/utils/group-by-product-catalog";
+import { groupByProductCatalog, GroupedCatalog } from "@/utils/group-by-product-catalog";
 import { navigation, Page } from "@/navigation";
 import { getAllProducts } from "@/data/product-api";
 import { getAllCategory } from "@/data/category-api";
@@ -16,6 +13,7 @@ import Logo from "@/components/general/navbar/logo";
 import InputSearch from "@/components/ui/input-search";
 import CartNavbar from "@/components/general/navbar/cart-icon/cart-navbar";
 import AuthComponentNavbar from "@/components/general/navbar/auth-component-navbar";
+import MobilSubmenu from "./mobil-submenu";
 
 export interface CatalogForNavbar {
   category?: GroupedCatalog[];
@@ -46,16 +44,13 @@ export default async function Navbar() {
   };
 
   return (
-    <div className="bg-white relative z-20">
-      {/* Mobile menu */}
+    <>
+      <div className="bg-white sticky top-0 z-20">
+        {/* Mobile menu */}
 
-      <header className="relative bg-white">
-        <nav
-          aria-label="Top"
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-        >
-          <div className="border-b border-gray-200">
-            <div className="flex h-16 items-center">
+        <header className=" bg-white border-b border-gray-200 shadow-sm">
+          <nav aria-label="Top" className="relative mx-auto max-w-7xl sm:px-6 lg:px-8">
+            <div className="flex px-4 h-16 items-center border-b border-gray-200">
               <MobilMenu navigation={catalog} />
 
               {/* Logo */}
@@ -86,9 +81,12 @@ export default async function Navbar() {
                 <CartNavbar />
               </div>
             </div>
-          </div>
-        </nav>
-      </header>
-    </div>
+            <MobilSubmenu />
+          </nav>
+        </header>
+      </div>
+      {/* Reserve the submenu's initial space without resizing the sticky header. */}
+      <div aria-hidden="true" className="h-9 shrink-0 lg:hidden" />
+    </>
   );
 }

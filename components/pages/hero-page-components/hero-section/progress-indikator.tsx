@@ -20,7 +20,7 @@ const ProgressIndicator = ({ active, duration = 3000, onClick }: ProgressIndicat
         style={{
           animationDuration: `${duration}ms`,
         }}
-        className={cn("block h-full bg-gray-400", active ? "animate-progress" : "w-0")}
+        className={cn("block h-full bg-primary", active ? "animate-progress" : "w-0")}
       ></span>
     </button>
   );
