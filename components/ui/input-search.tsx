@@ -17,11 +17,7 @@ interface InputSearchProps extends React.HTMLAttributes<HTMLInputElement> {
   products: ProductsData | null;
 }
 
-const InputSearch: React.FC<InputSearchProps> = ({
-  navigation,
-  products,
-  ...props
-}) => {
+const InputSearch: React.FC<InputSearchProps> = ({ navigation, products, ...props }) => {
   const [value, setValue] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [historySearch, setHistorySearch] = useState<string[]>([]);
@@ -84,10 +80,7 @@ const InputSearch: React.FC<InputSearchProps> = ({
   // Закрытие при клике вне
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(event.target as Node)
-      ) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
@@ -102,7 +95,7 @@ const InputSearch: React.FC<InputSearchProps> = ({
           <SearchIcon className="w-5 h-5 text-gray-500" />
         </div>
         {isOpen ? (
-          <div className="fixed top-0 left-0 w-full h-full bg-white">
+          <div className="fixed top-0 z-10 left-0 w-full h-full bg-white">
             <div className="flex p-2 border-b items-center gap-2">
               <Input
                 value={value}
@@ -113,10 +106,7 @@ const InputSearch: React.FC<InputSearchProps> = ({
                 type="search"
               />
               <div className="p-4">
-                <XMarkIcon
-                  className="w-5 h-5"
-                  onClick={() => setIsOpen(false)}
-                />
+                <XMarkIcon className="w-5 h-5" onClick={() => setIsOpen(false)} />
               </div>
             </div>
             <AutocompleteSearch

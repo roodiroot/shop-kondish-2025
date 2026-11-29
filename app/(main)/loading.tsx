@@ -1,12 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-import Spinner from "@/components/general/loading/spinner";
+// import Spinner from "@/components/general/loading/spinner";
 import BaseContainer from "@/components/general/containers/base-container";
 
 export default function Loading() {
   return (
     <BaseContainer className="relative">
-      <Spinner />
+      {/* <Spinner /> */}
       <div className="py-4">
         <Skeleton className="relative shadow-sm  overflow-hidden w-full aspect-[11/5] bg-gray-100 rounded-lg"></Skeleton>
       </div>

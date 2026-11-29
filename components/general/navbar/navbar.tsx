@@ -72,7 +72,7 @@ export default async function Navbar() {
                   <a href="tel:+79153294209">+7 (915) 329-42-09</a>
                 </div>
                 {/* Auth */}
-                <AuthComponentNavbar />
+                {/* <AuthComponentNavbar /> */}
 
                 {/* Favorites */}
                 <Favorites />

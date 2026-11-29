@@ -21,7 +21,7 @@ const AuthComponentNavbar = () => {
         onClick={() => onOpen("REGISTER")}
         className="group -m-2 flex items-center p-2 cursor-pointer"
       >
-        <UserIcon className="size-5 text-gray-400 group-hover:text-gray-500" />
+        <UserIcon className="size-5 text-gray-600 group-hover:text-gray-800" />
         <div className="hidden sm:inline-flex ml-1 text-sm font-bold text-gray-700 group-hover:text-gray-800">
           Войти
         </div>

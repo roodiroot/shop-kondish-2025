@@ -17,7 +17,11 @@ const CartCounter = () => {
     return () => unsubscribe();
   }, [getTotalCount]);
 
-  return <span>{count || ""}</span>;
+  return count ? (
+    <span className="absolute top-1 right-1 size-4 bg-rose-600 rounded-full flex justify-center items-center text-xs font-bold text-white">
+      {count}
+    </span>
+  ) : null;
 };
 
 export default CartCounter;

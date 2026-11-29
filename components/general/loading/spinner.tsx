@@ -1,6 +1,6 @@
 const Spinner = () => {
   return (
-    <div className="absolute inset-0 w-full h-full bg-white/5 flex items-center justify-center z-10">
+    <div className="absolute z-20 inset-0 w-full h-full bg-white/5 flex items-center justify-center">
       <div role="status">
         <svg
           aria-hidden="true"
