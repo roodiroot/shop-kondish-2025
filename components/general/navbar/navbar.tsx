@@ -12,7 +12,7 @@ import Menu from "@/components/general/navbar/menu";
 import Logo from "@/components/general/navbar/logo";
 import InputSearch from "@/components/ui/input-search";
 import CartNavbar from "@/components/general/navbar/cart-icon/cart-navbar";
-import AuthComponentNavbar from "@/components/general/navbar/auth-component-navbar";
+// import AuthComponentNavbar from "@/components/general/navbar/auth-component-navbar";
 import MobilSubmenu from "./mobil-submenu";
 
 export interface CatalogForNavbar {
